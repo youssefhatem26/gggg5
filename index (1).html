@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>برطمان السعادة</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --deep1:#241123;
+    --deep2:#33172c;
+    --deep3:#411d38;
+    --rose:#e8a4b8;
+    --rose-deep:#b5527a;
+    --gold:#d9b06b;
+    --gold-soft:#f0d6a0;
+    --cream:#f7ecd9;
+    --ink:#3a2130;
+    --glass-line: rgba(240,214,160,0.35);
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 30% 20%, var(--deep3) 0%, transparent 55%),
+      radial-gradient(circle at 75% 80%, #4a1f3d 0%, transparent 50%),
+      linear-gradient(160deg, var(--deep1), var(--deep2) 60%, var(--deep1));
+    font-family:'Tajawal', sans-serif;
+    color: var(--cream);
+    overflow-x:hidden;
+  }
+  .stars{
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+  }
+  .spark{
+    position:absolute; width:3px; height:3px; border-radius:50%;
+    background: var(--gold-soft);
+    opacity:.55;
+    animation: twinkle 3.5s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{opacity:.15; transform:scale(1);}
+    50%{opacity:.8; transform:scale(1.6);}
+  }
+  .wrap{
+    position:relative; z-index:1;
+    max-width:520px; margin:0 auto;
+    padding:48px 24px 80px;
+    text-align:center;
+  }
+  .eyebrow{
+    letter-spacing:.35em;
+    font-size:12px;
+    color: var(--rose);
+    text-transform:none;
+    opacity:.85;
+    margin-bottom:10px;
+  }
+  h1{
+    font-family:'Aref Ruqaa', serif;
+    font-size:42px;
+    margin:0 0 6px;
+    background: linear-gradient(90deg, var(--gold-soft), var(--rose), var(--gold-soft));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .sub{
+    font-size:15px;
+    color: var(--rose);
+    opacity:.9;
+    margin-bottom:36px;
+    line-height:1.9;
+  }
+  .jar-stage{
+    position:relative;
+    width:280px;
+    margin:0 auto 22px;
+    cursor:pointer;
+    user-select:none;
+  }
+  .jar-stage:active svg{ transform: scale(.98); }
+  svg{ display:block; width:100%; height:auto; transition: transform .15s ease; }
+  .count{
+    font-size:14px;
+    color: var(--gold-soft);
+    letter-spacing:.05em;
+    margin-bottom:6px;
+  }
+  .hint{
+    font-size:13px;
+    color: var(--rose);
+    opacity:.65;
+  }
+  .float-paper{
+    position:absolute;
+    left:50%; top:58%;
+    width:26px; height:34px;
+    background: var(--cream);
+    border-radius:2px;
+    box-shadow:0 2px 10px rgba(0,0,0,.3);
+    transform: translate(-50%,-50%) rotate(-6deg) scale(1);
+    opacity:0;
+    pointer-events:none;
+  }
+  .float-paper.fly{
+    animation: flyUp 1.05s cubic-bezier(.2,.7,.3,1) forwards;
+  }
+  @keyframes flyUp{
+    0%{ opacity:1; transform: translate(-50%,-50%) rotate(-6deg) scale(1); }
+    60%{ opacity:1; transform: translate(-50%,-260%) rotate(14deg) scale(1.3); }
+    100%{ opacity:0; transform: translate(-50%,-340%) rotate(20deg) scale(1.6); }
+  }
+
+  /* modal */
+  .overlay{
+    position:fixed; inset:0; z-index:20;
+    background: rgba(20,8,18,.72);
+    backdrop-filter: blur(3px);
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none;
+    transition: opacity .35s ease;
+    padding:20px;
+  }
+  .overlay.show{ opacity:1; pointer-events:auto; }
+  .card{
+    max-width:400px;
+    width:100%;
+    background: linear-gradient(180deg, var(--cream), #efe2c8);
+    color: var(--ink);
+    border-radius:10px;
+    padding:38px 30px 30px;
+    position:relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,.45);
+    transform: translateY(24px) scale(.94);
+    opacity:0;
+    transition: all .45s cubic-bezier(.2,.8,.3,1);
+    text-align:center;
+  }
+  .overlay.show .card{ transform: translateY(0) scale(1); opacity:1; }
+  .card.finale{
+    background: linear-gradient(180deg, #fff4dc, #f3dfae);
+    box-shadow: 0 0 0 2px var(--gold), 0 20px 60px rgba(0,0,0,.5);
+  }
+  .card .mark{
+    font-family:'Aref Ruqaa', serif;
+    font-size:26px;
+    color: var(--rose-deep);
+    margin-bottom:14px;
+  }
+  .card p{
+    font-size:19px;
+    line-height:2;
+    margin:0 0 22px;
+  }
+  .card button{
+    border:none;
+    background: var(--rose-deep);
+    color:#fff;
+    font-family:'Tajawal', sans-serif;
+    font-size:14px;
+    padding:10px 26px;
+    border-radius:30px;
+    cursor:pointer;
+    transition: background .2s;
+  }
+  .card button:hover{ background:#8f3960; }
+
+  .archive-btn{
+    margin-top:28px;
+    background:none;
+    border:1px solid var(--glass-line);
+    color: var(--rose);
+    font-family:'Tajawal', sans-serif;
+    font-size:12px;
+    padding:8px 18px;
+    border-radius:20px;
+    cursor:pointer;
+    opacity:.7;
+  }
+  .archive-btn:hover{ opacity:1; }
+  .archive{
+    margin-top:16px;
+    text-align:right;
+    max-height:0;
+    overflow:hidden;
+    transition: max-height .4s ease;
+  }
+  .archive.open{ max-height:600px; }
+  .archive ul{ list-style:none; padding:0; margin:10px 0 0; }
+  .archive li{
+    font-size:13px;
+    color: var(--rose);
+    opacity:.8;
+    padding:6px 10px;
+    border-bottom:1px dashed var(--glass-line);
+  }
+
+  .empty-state{
+    font-size:13px;
+    color: var(--gold-soft);
+    opacity:.8;
+    margin-top:10px;
+  }
+
+  .confetti{
+    position:fixed; inset:0; pointer-events:none; z-index:19;
+  }
+  .confetti span{
+    position:absolute; top:-10px;
+    font-size:18px;
+    animation: fall 3.2s linear forwards;
+  }
+  @keyframes fall{
+    to{ transform: translateY(110vh) rotate(300deg); opacity:0; }
+  }
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+
+<div class="wrap">
+  <div class="eyebrow">لِأغلى إنسانة</div>
+  <h1>برطمان السعادة</h1>
+  <div class="sub">كل ما تحسي إنك محتاجة كلمة حلوة... دوسي على البرطمان وسيبي القلب يكلمك</div>
+
+  <div class="jar-stage" id="jarStage">
+    <div class="float-paper" id="floatPaper"></div>
+    <svg viewBox="0 0 300 380" id="jarSvg">
+      <defs>
+        <linearGradient id="lidGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f0d6a0"/>
+          <stop offset="1" stop-color="#c99a52"/>
+        </linearGradient>
+        <linearGradient id="glassGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="rgba(255,255,255,0.10)"/>
+          <stop offset="1" stop-color="rgba(255,255,255,0.03)"/>
+        </linearGradient>
+        <clipPath id="jarClip">
+          <rect x="55" y="120" width="190" height="230" rx="26"/>
+        </clipPath>
+      </defs>
+
+      <!-- lid -->
+      <rect x="105" y="42" width="90" height="30" rx="8" fill="url(#lidGrad)" stroke="#8a6a34" stroke-width="1.5"/>
+      <rect x="100" y="66" width="100" height="14" rx="5" fill="#c99a52" stroke="#8a6a34" stroke-width="1.5"/>
+      <!-- neck -->
+      <path d="M120 80 L120 118 L180 118 L180 80 Z" fill="url(#glassGrad)" stroke="var(--glass-line)" stroke-width="1.5"/>
+      <!-- body -->
+      <rect x="55" y="120" width="190" height="230" rx="26" fill="url(#glassGrad)" stroke="#f0d6a0" stroke-opacity="0.55" stroke-width="2"/>
+      <!-- papers -->
+      <g id="papersGroup" clip-path="url(#jarClip)"></g>
+      <!-- shine -->
+      <rect x="70" y="140" width="14" height="190" rx="7" fill="#ffffff" opacity="0.08"/>
+    </svg>
+  </div>
+
+  <div class="count" id="countText">فاضل 30 من 30</div>
+  <div class="hint" id="hintText">دوسي على البرطمان تطلعلك رسالة 🤍</div>
+  <div class="empty-state" id="emptyState" style="display:none;">كل الرسايل طلعت... البرطمان فاضي بس القلب لسه مليان 🤍</div>
+
+  <button class="archive-btn" id="archiveToggle" style="display:none;">الرسايل اللي فتحتيها قبل كده</button>
+  <div class="archive" id="archiveBox"><ul id="archiveList"></ul></div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="card" id="card">
+    <div class="mark">🤍</div>
+    <p id="cardText"></p>
+    <button id="closeCard">اقفلي الورقة</button>
+  </div>
+</div>
+
+<script>
+const MESSAGES = {
+  1:"ضحكتكِ هي أكتر حاجة بتفرحني في الدنيا دي كلها",
+  2:"كل يوم بيعدي وأنا معاكي بيتأكد لي إني محظوظ بجد عشان ربنا رزقني بيكي",
+  3:"أنا مش بس شايفكِ جميلة، أنا شايفكِ بتخلي كل حاجة حولينا أحلى",
+  4:"إنتي مش بس حبيبتي، إنتي بيتي والمكان الدافئ اللي بهرب ليه من العالم كله",
+  5:"لو ينفع أديكي عيني عشان تشوفي بيهم إنتي غالية وجميلة إزاي في قلبي، كنت عملت كدا",
+  6:"كل ما ببص في عينيكي بحس إني عايز أشكر ربنا على وجودكِ في حياتي",
+  7:"وجودكِ معايا بيخليني دايما عايز أكون أحسن عشان أشوف الفرحة دي في عينيكي",
+  8:"إنتي النجمة اللي بتنور لي أيامي، حتى في أصعب الأوقات",
+  9:"غلاوتكِ في قلبي ثابتة، وإحنا رايقين وإحنا زعلانين، وفي كل تفاصيلكِ الصغيرة",
+  10:"في وسط كل خططي للمستقبل، إنتي دايما الحلم الأول والأهم بالنسبة لي",
+  11:"شكراً إنكِ بتهتمي بأصغر تفاصيلي وبتخليني دايما أحس إني مميز عندكِ",
+  12:"غالية عندي أوي كل ضحكة ضحكناها سوا، وكل مرة فهمنا فيها بعض من غير ولا كلمة",
+  13:"شكراً لقلبكِ الطيب والنظيف، اللي دايما مستحملني وبحتويني بكل عيوبي",
+  14:"أنا دايما بشكر اليوم اللي عرفتكِ فيه، لأنه كان بداية كل حاجة حلوة في حياتي",
+  15:"بحب طريقتكِ في الكلام وطريقتكِ في الضحك، وحتى طريقتكِ في العناد أوقات",
+  16:"شكراً إنكِ دايما السند وأول حد بيسمع حكاياتي وأفكاري المجنونة",
+  17:"كل تفصيلة فيكي بتفرق معايا، من نظرة عينيكي لحد نبرة صوتكِ وإنتي تعبانة",
+  18:"معاكي إنتي وبس عرفت يعني إيه أمان بجد، شكراً إنكِ في حياتي",
+  19:"أحلى حاجة في يومي كله هي إني عارف إني هكلمكِ في آخره",
+  20:"دايما بفتكر كل مرة هونتي عليا فيها الحاجات الصعبة بكلمة حلوة منكِ",
+  21:"لو بتفتحي الورقة دي وإنتي تعبانة، افتكري دايما إنكِ قوية وأنا فخور بيكي لأبعد حد",
+  22:"أوعي تخلي أي حاجة تطفي ضحكتكِ، الدنيا محتاجة النور اللي في عينيكي",
+  23:"افتكري دايما إن فيه قلب دايما معاكي وبيشجعكِ في كل خطوة بتعمليها",
+  24:"خدي نفس عميق كدا، كل حاجة هتبقى تمام وأنا جنبكِ ومش هسيبكِ دايما",
+  25:"إنتي تقدري تحققي كل اللي بتتمنيه، وأنا دايما هكون أول حد واقف في ضهركِ وبيشجعكِ",
+  26:"لو حسيتي في أي وقت إنكِ لوحدكِ، اقري دي وافتكري إنكِ عايشة جوة قلبي وروحي",
+  27:"اضحكي بقى، عشان الدنيا مش مستاهلة والوش الجميل ده يزعل",
+  28:"مهما كانت الأيام صعبة وتعبانا، افتكري إننا مع بعض هنعدي أي حاجة سوا",
+  29:"إنتي مش مجرد حد عابر في حياتي، إنتي القوة والإلهام بتاعي كله",
+  30:"اقفلي البرطمان ده بقى وارجعي ليومكِ، وإنتي واثقة ومتأكدة إنكِ أغلى حاجة عندي في الدنيا"
+};
+const FINALE_ID = 30;
+const TOTAL = 30;
+const STORAGE_KEY = "jar-happiness-drawn";
+
+let drawnIds = [];
+let animating = false;
+
+function seededRand(seed){
+  let t = seed += 0x6D2B79F5;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+
+async function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      drawnIds = Array.isArray(parsed.drawnIds) ? parsed.drawnIds : [];
+    }
+  }catch(e){ drawnIds = []; }
+  render();
+}
+
+async function saveState(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({drawnIds}));
+  }catch(e){ /* silent fail, state still works in-memory this session */ }
+}
+
+function remainingPool(){
+  const all = [];
+  for(let i=1; i<TOTAL; i++){ if(!drawnIds.includes(i)) all.push(i); }
+  return all;
+}
+
+function pickNextId(){
+  const pool = remainingPool();
+  if(pool.length > 0){
+    const idx = Math.floor(Math.random() * pool.length);
+    return pool[idx];
+  }
+  if(!drawnIds.includes(FINALE_ID)) return FINALE_ID;
+  return null;
+}
+
+function renderPapers(){
+  const group = document.getElementById('papersGroup');
+  group.innerHTML = '';
+  const remaining = TOTAL - drawnIds.length;
+  const count = Math.max(0, remaining);
+  for(let i=0; i<count; i++){
+    const r1 = seededRand(i*13 + 7);
+    const r2 = seededRand(i*29 + 3);
+    const r3 = seededRand(i*41 + 17);
+    const x = 68 + r1 * 150;
+    const y = 150 + r2 * 185;
+    const rot = -20 + r3 * 40;
+    const rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    rect.setAttribute('x', x);
+    rect.setAttribute('y', y);
+    rect.setAttribute('width', 20);
+    rect.setAttribute('height', 26);
+    rect.setAttribute('rx', 2);
+    rect.setAttribute('fill', '#f7ecd9');
+    rect.setAttribute('opacity', '0.92');
+    rect.setAttribute('transform', `rotate(${rot} ${x+10} ${y+13})`);
+    group.appendChild(rect);
+  }
+}
+
+function render(){
+  renderPapers();
+  const remaining = TOTAL - drawnIds.length;
+  document.getElementById('countText').textContent = `فاضل ${remaining} من ${TOTAL}`;
+  const jarStage = document.getElementById('jarStage');
+  const hint = document.getElementById('hintText');
+  const empty = document.getElementById('emptyState');
+  if(remaining === 0){
+    hint.style.display = 'none';
+    empty.style.display = 'block';
+    jarStage.style.cursor = 'default';
+  } else {
+    hint.style.display = 'block';
+    empty.style.display = 'none';
+    jarStage.style.cursor = 'pointer';
+  }
+  renderArchive();
+}
+
+function renderArchive(){
+  const btn = document.getElementById('archiveToggle');
+  const list = document.getElementById('archiveList');
+  list.innerHTML = '';
+  if(drawnIds.length === 0){ btn.style.display = 'none'; return; }
+  btn.style.display = 'inline-block';
+  drawnIds.slice().sort((a,b)=>a-b).forEach(id=>{
+    const li = document.createElement('li');
+    li.textContent = MESSAGES[id];
+    list.appendChild(li);
+  });
+}
+
+function launchConfetti(){
+  const wrap = document.createElement('div');
+  wrap.className = 'confetti';
+  const emojis = ['🤍','✨','💛','🫙','🌸'];
+  for(let i=0;i<26;i++){
+    const s = document.createElement('span');
+    s.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    s.style.left = (Math.random()*100)+'vw';
+    s.style.animationDelay = (Math.random()*0.6)+'s';
+    s.style.fontSize = (14+Math.random()*14)+'px';
+    wrap.appendChild(s);
+  }
+  document.body.appendChild(wrap);
+  setTimeout(()=>wrap.remove(), 3800);
+}
+
+function openCard(id){
+  const overlay = document.getElementById('overlay');
+  const card = document.getElementById('card');
+  const text = document.getElementById('cardText');
+  text.textContent = MESSAGES[id];
+  card.classList.toggle('finale', id === FINALE_ID);
+  overlay.classList.add('show');
+  if(id === FINALE_ID) launchConfetti();
+}
+
+document.getElementById('closeCard').addEventListener('click', ()=>{
+  document.getElementById('overlay').classList.remove('show');
+});
+
+document.getElementById('jarStage').addEventListener('click', async ()=>{
+  if(animating) return;
+  const remaining = TOTAL - drawnIds.length;
+  if(remaining === 0) return;
+  const id = pickNextId();
+  if(id === null) return;
+
+  animating = true;
+  const paper = document.getElementById('floatPaper');
+  paper.style.opacity = '0';
+  paper.classList.remove('fly');
+  void paper.offsetWidth;
+  paper.classList.add('fly');
+
+  setTimeout(async ()=>{
+    drawnIds.push(id);
+    render();
+    openCard(id);
+    await saveState();
+    animating = false;
+  }, 750);
+});
+
+document.getElementById('archiveToggle').addEventListener('click', ()=>{
+  document.getElementById('archiveBox').classList.toggle('open');
+});
+
+// ambient background sparks
+(function initStars(){
+  const holder = document.getElementById('stars');
+  for(let i=0;i<40;i++){
+    const s = document.createElement('div');
+    s.className = 'spark';
+    s.style.left = (Math.random()*100)+'%';
+    s.style.top = (Math.random()*100)+'%';
+    s.style.animationDelay = (Math.random()*3.5)+'s';
+    holder.appendChild(s);
+  }
+})();
+
+loadState();
+</script>
+</body>
+</html>
